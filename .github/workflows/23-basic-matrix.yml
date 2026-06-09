@@ -1,0 +1,18 @@
+name: 23 - Basic Matrix Builds
+# This workflow demonstrates the basic usage of a matrix strategy.
+# Exam Tip: Matrices allow you to run multiple jobs with different configurations simultaneously.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  matrix-job:
+    strategy:
+      matrix:
+        # Each value in the array creates a new job
+        environment: [dev, staging, prod]
+    
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to environment
+        run: echo "Deploying to ${{ matrix.environment }}..."
