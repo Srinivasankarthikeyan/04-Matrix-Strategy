@@ -16,6 +16,6 @@ jobs:
       - name: Check OS
         run: |
           if [ "$RUNNER_OS" == "Linux" ]; then uname -a; fi
-          if [ "$RUNNER_OS" == "Windows" ]; then ver; fi
-          if [ "$RUNNER_OS" == "macOS" ]; then sw_vers; fi
+          if [ "$RUNNER_OS" == "Windows" ]; then cmd.exe /c ver; fi
+          if [ "$RUNNER_OS" == "macOS" ]; then uname -a; fi
         shell: bash
