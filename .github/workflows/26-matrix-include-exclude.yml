@@ -1,0 +1,31 @@
+name: 26 - Matrix Include and Exclude
+# This workflow shows how to customize the matrix with 'include' and 'exclude'.
+# Exam Tip: 'include' adds new combinations or enriches existing ones. 'exclude' removes specific combinations.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 20]
+        include:
+          # Adds a specific combination: macOS with Node 20
+          - os: macos-latest
+            node: 20
+          # Enriches an existing combination with an extra variable
+          - os: windows-latest
+            node: 20
+            experimental: true
+        exclude:
+          # Removes the combination of ubuntu-latest and Node 18
+          - os: ubuntu-latest
+            node: 18
+            
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "Testing on ${{ matrix.os }} with Node ${{ matrix.node }}"
+      - if: ${{ matrix.experimental }}
+        run: echo "This is an experimental build!"
