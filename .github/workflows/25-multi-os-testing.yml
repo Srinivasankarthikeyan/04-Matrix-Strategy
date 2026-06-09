@@ -1,0 +1,21 @@
+name: 25 - Multi-OS Testing
+# This workflow demonstrates testing across different operating systems.
+# Exam Tip: 'runs-on' can be parameterized using matrix values.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check OS
+        run: |
+          if [ "$RUNNER_OS" == "Linux" ]; then uname -a; fi
+          if [ "$RUNNER_OS" == "Windows" ]; then ver; fi
+          if [ "$RUNNER_OS" == "macOS" ]; then sw_vers; fi
+        shell: bash
