@@ -1,0 +1,24 @@
+name: 27 - Fail-Fast Behavior
+# This workflow demonstrates 'fail-fast' which controls how GitHub handles job failures in a matrix.
+# Exam Tip: 'fail-fast: true' (default) cancels all in-progress jobs if any job fails.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      # If one job fails, the others continue to completion.
+      fail-fast: false
+      matrix:
+        version: [1, 2, 3, 4]
+        
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intentionally fail one job
+        run: |
+          if [ "${{ matrix.version }}" == "2" ]; then
+            echo "Simulating failure in job 2"
+            exit 1
+          fi
+          echo "Job ${{ matrix.version }} succeeded"
