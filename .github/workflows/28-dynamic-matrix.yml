@@ -1,0 +1,29 @@
+name: 28 - Dynamic Matrix Generation
+# This workflow shows how to generate a matrix dynamically using a script.
+# Exam Tip: This is useful when the matrix depends on files changed or external data.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrixdocs: ${{ steps.set-matrix.outputs.matrixdocs }}
+    steps:
+      - id: set-matrix
+        # In a real scenario, this could be a script that finds directories
+        run: echo "matrixdocs={\"folder\":[\"api\", \"web\", \"docs\"]}" >> $GITHUB_OUTPUT
+
+  build:
+    needs: setup-matrix
+    strategy:
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrixdocs) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Building folder ${{ matrix.folder }}..."
+
+# steps        → Steps context
+# set-matrix   → Step ID
+# outputs      → Outputs context
+# matrix       → Output name
